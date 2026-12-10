@@ -148,20 +148,36 @@ h3 {
   transform: scale(0.98);
 }
 
+/* ปุ่มหลัก: ใช้สีทึบแทนไล่เฉด และกำหนดสีตัวอักษรคู่กับพื้นหลังเสมอ
+   เพื่อไม่ให้คอนทราสต์เพี้ยนเวลาสลับโหมดสว่าง/มืด */
 .btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: #0d7c72;
+  border-color: #0d7c72;
+  color: #ffffff;
   box-shadow: none;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  background: #0b655d;
+  border-color: #0b655d;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .btn-primary {
+  background: #5eead4;
+  border-color: #5eead4;
+  color: #06312d;
+}
+
+:root[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  background: #99f6e4;
+  border-color: #99f6e4;
 }
 
 .btn-outline {
   border-color: var(--color-border);
   background: transparent;
+  color: var(--color-text);
 }
 
 .btn-outline:hover:not(:disabled) {
