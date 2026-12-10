@@ -55,7 +55,9 @@ const CONFIG = {
   // ตั้ง AI_VERIFY_MODEL เป็นรายชื่อคั่นด้วย comma เพื่อกำหนดเอง
   get models() {
     const custom = (process.env.AI_VERIFY_MODEL || '').split(',').map((s) => s.trim()).filter(Boolean);
-    const defaults = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    // gemini-flash-latest เป็น alias ที่ชี้ไปยัง Flash รุ่นปัจจุบันเสมอ จึงไม่ 404 เมื่อรุ่นเก่าถูกปลดระวาง
+    // ตัวถัดไปเป็นรุ่นระบุเวอร์ชันไว้สำรอง เผื่อ alias มีปัญหาชั่วคราว
+    const defaults = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
     const list = custom.length ? [...custom, ...defaults] : defaults;
     return [...new Set(list)];
   },
