@@ -5,6 +5,9 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from '@shared/context/ThemeContext';
 import '@shared/styles.css';
+// ชั้นทับดีไซน์สไตล์ Apple — ต้องมาหลัง styles.css เสมอ
+// ลบบรรทัดนี้บรรทัดเดียวเพื่อย้อนกลับเป็นหน้าตาเดิมทั้งหมด
+import './apple-theme.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

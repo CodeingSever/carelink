@@ -1,0 +1,421 @@
+/* ============================================================
+   CareLink — Apple-style theme layer
+   ------------------------------------------------------------
+   ไฟล์นี้เป็น "ชั้นทับ" (override layer) ล้วน ๆ
+   - ไม่แก้ shared/styles.css เดิมแม้แต่บรรทัดเดียว
+   - ไม่แตะ JSX, route, API, ตะกร้า/ออเดอร์, ฐานข้อมูล
+   - ใช้เฉพาะเว็บฝั่งผู้ใช้ (client) เท่านั้น เว็บแอดมินไม่ได้รับผลกระทบ
+   - ถ้าจะย้อนกลับ: ลบบรรทัด import './apple-theme.css' ใน main.jsx
+     เว็บจะกลับไปหน้าตาเดิม 100%
+
+   โหลดหลัง @shared/styles.css เสมอ จึงชนะด้วยลำดับ ไม่ต้องใช้ !important
+   ============================================================ */
+
+/* ---------- 1. Design tokens: เปลี่ยนพื้นหลังเป็นโทนนิวทรัล ---------- */
+:root {
+  /* พื้นหลังขาวนวลแทนโทนเขียวมิ้นต์เดิม ให้คอนเทนต์เด่นขึ้น */
+  --color-bg: #fbfbfd;
+  --color-bg-gradient: #fbfbfd;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f5f7;
+  --color-border: #e5e5ea;
+
+  --color-text: #1d1d1f;
+  --color-text-muted: #6e6e73;
+  --color-heading: #1d1d1f;
+  --color-navbar: rgba(251, 251, 253, 0.72);
+
+  /* คงสีแบรนด์ teal ไว้เป็นสี accent เพื่อไม่ให้เสียเอกลักษณ์ CareLink */
+  --color-accent: #0d7c72;
+  --color-accent-strong: #0b655d;
+  --chip-bg: #f5f5f7;
+  --chip-border: #e5e5ea;
+
+  /* มุมโค้งใหญ่ขึ้นและเงานุ่มลง */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.13);
+
+  /* ตัวแปรใหม่ของ theme นี้ */
+  --space-section: 96px;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #000000;
+  --color-bg-gradient: #000000;
+  --color-surface: #1d1d1f;
+  --color-surface-alt: #161617;
+  --color-border: #2c2c2e;
+
+  --color-text: #f5f5f7;
+  --color-text-muted: #a1a1a6;
+  --color-heading: #f5f5f7;
+  --color-navbar: rgba(22, 22, 23, 0.72);
+
+  --color-accent: #5eead4;
+  --color-accent-strong: #99f6e4;
+  --chip-bg: #1d1d1f;
+  --chip-border: #2c2c2e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- 2. Typography: ตัวใหญ่ขึ้น กระชับขึ้น ---------- */
+body {
+  background: var(--color-bg);
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+/* ---------- 3. Navbar: บางลง โปร่งแสง เบลอแบบ frosted glass ---------- */
+.navbar {
+  background: var(--color-navbar);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-inner {
+  max-width: 1180px;
+  padding: 0 22px;
+  min-height: 52px;
+  gap: 20px;
+}
+
+.navbar-brand {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar-links {
+  gap: 26px;
+}
+
+.navbar-links a {
+  font-size: 0.875rem;
+  font-weight: 450;
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  opacity: 1;
+}
+
+.navbar-role-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 11px;
+}
+
+/* ---------- 4. ปุ่ม: ทรงแคปซูล กดแล้วยุบนิดหนึ่ง ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s var(--ease-out), background 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  transform: scale(1.02);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+
+.btn-outline {
+  border-color: var(--color-border);
+  background: transparent;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-surface-alt);
+}
+
+.btn-lg {
+  padding: 13px 28px;
+  font-size: 1.02rem;
+}
+
+/* ---------- 5. Hero: พื้นที่ว่างเยอะ ตัวหนังสือใหญ่ ---------- */
+.hero {
+  padding: clamp(72px, 11vw, 132px) 20px clamp(40px, 6vw, 72px);
+}
+
+.hero-content {
+  max-width: 880px;
+}
+
+.hero-eyebrow {
+  background: transparent;
+  border: none;
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5.6vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  max-width: 660px;
+  margin: 0 auto 34px;
+}
+
+.hero-actions {
+  gap: 16px;
+}
+
+/* ---------- 6. แถบตัวเลข: ตัวเลขใหญ่ขึ้นมาก ---------- */
+.stats-strip {
+  max-width: 1000px;
+  padding: 8px 20px clamp(48px, 7vw, 88px);
+  gap: 28px;
+}
+
+.stat-item strong {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.stat-item span {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 7. Section: จังหวะพื้นที่ว่างแบบหน้า landing ---------- */
+.how-it-works,
+.sdg-section,
+.demo-accounts {
+  max-width: 1120px;
+  padding: clamp(48px, 7vw, var(--space-section)) 20px;
+}
+
+.how-grid,
+.sdg-grid,
+.demo-grid {
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* การ์ดไม่มีเส้นขอบ ใช้พื้นเทาอ่อนแทน ดูสะอาดขึ้น */
+.how-card,
+.sdg-card,
+.demo-card {
+  background: var(--color-surface-alt);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: none;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.how-card:hover,
+.sdg-card:hover {
+  transform: translateY(-3px);
+}
+
+.how-num {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.sdg-tags {
+  margin-top: 36px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 8. การ์ดผู้ดูแล (เทียบเท่าการ์ดสินค้า) ---------- */
+.caregiver-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.caregiver-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: none;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.caregiver-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.caregiver-card-header {
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.caregiver-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  background: linear-gradient(145deg, #2dd4bf, #0d7c72);
+}
+
+.caregiver-avatar-lg {
+  width: 84px;
+  height: 84px;
+  font-size: 2rem;
+}
+
+.caregiver-name-row h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+/* ชิปต่าง ๆ: บางลง ไม่แย่งความสนใจจากชื่อและราคา */
+.skill-chip,
+.verified-badge,
+.level-badge,
+.risk-chip {
+  font-weight: 500;
+}
+
+.skill-chip {
+  background: var(--color-surface-alt);
+  border-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  padding: 5px 12px;
+}
+
+.verified-badge {
+  background: var(--color-surface-alt);
+  border-color: transparent;
+  color: var(--color-accent);
+}
+
+.caregiver-card-footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+  margin-top: 4px;
+}
+
+/* ราคาเป็นตัวหนังสือสีปกติแบบหน้าสินค้า อ่านง่ายกว่าสีเน้น */
+.caregiver-price {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.caregiver-distance {
+  font-size: 0.85rem;
+}
+
+/* ---------- 9. การ์ด/กล่องทั่วไป ---------- */
+.card {
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.auth-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: none;
+}
+
+/* ---------- 10. ฟอร์ม: ช่องกรอกสูงขึ้น โค้งขึ้น ---------- */
+.form-field input,
+.form-field select,
+.form-field textarea,
+.search-input,
+.sort-select {
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+}
+
+.search-filters {
+  gap: 12px;
+}
+
+/* ---------- 11. ลดการเคลื่อนไหวให้ผู้ใช้ที่ตั้งค่าไว้ ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .caregiver-card,
+  .how-card,
+  .sdg-card,
+  .navbar-links a {
+    transition: none;
+  }
+
+  .btn:hover:not(:disabled),
+  .caregiver-card:hover,
+  .how-card:hover,
+  .sdg-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 12. มือถือ: ลดระยะห่างไม่ให้ต้องเลื่อนยาวเกิน ---------- */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 56px;
+  }
+
+  .stats-strip {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .how-card,
+  .sdg-card,
+  .demo-card {
+    padding: 26px 22px;
+  }
+}
