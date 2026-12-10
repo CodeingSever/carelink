@@ -435,3 +435,283 @@ h3 {
     padding: 26px 22px;
   }
 }
+
+/* ============================================================
+   ส่วนขยายรอบที่ 2 — ครอบคลุมหน้าที่เป็นระบบจอง/ชำระเงิน
+   ยังคงเป็น override layer ล้วน: ไม่มีการแก้ JSX, route, API,
+   ตะกร้า/ออเดอร์ หรือฐานข้อมูล ลบ import บรรทัดเดียวก็ย้อนกลับได้
+   ============================================================ */
+
+/* ---------- 13. ฟอร์มและช่องกรอก ---------- */
+input,
+select,
+textarea {
+  font-size: 1rem;
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.75;
+}
+
+.form {
+  gap: 18px;
+}
+
+.form-field {
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.form-grid-2 {
+  gap: 18px;
+}
+
+.form-hint {
+  color: var(--color-text-muted);
+  letter-spacing: -0.005em;
+}
+
+.checkbox-field {
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.checkbox-field input {
+  accent-color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 14. หน้าเข้าสู่ระบบ / สมัครสมาชิก ---------- */
+.auth-page {
+  padding: 64px 16px;
+}
+
+.auth-card {
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card h1 {
+  font-size: clamp(1.75rem, 4vw, 2.1rem);
+  letter-spacing: -0.022em;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 28px;
+  letter-spacing: -0.005em;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.auth-logo-mark {
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 30px 22px;
+  }
+
+  .auth-page {
+    padding: 36px 14px;
+  }
+}
+
+/* ---------- 15. แดชบอร์ดและรายการจอง ---------- */
+.dashboard-page {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.dashboard-page h1 {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  letter-spacing: -0.022em;
+}
+
+.dashboard-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+}
+
+.booking-list {
+  gap: 18px;
+}
+
+.booking-card {
+  gap: 14px;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.booking-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.booking-card-header h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.018em;
+}
+
+.booking-meta {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+}
+
+.booking-notes {
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  line-height: 1.55;
+}
+
+.booking-amount {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.booking-actions {
+  gap: 10px;
+}
+
+/* ---------- 16. กระเป๋าเงินและรายรับ ---------- */
+.earnings-card,
+.wallet-balance-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.earnings-card strong,
+.wallet-balance-card strong {
+  letter-spacing: -0.025em;
+}
+
+.wallet-history-title {
+  letter-spacing: -0.02em;
+}
+
+.wallet-tx-row {
+  border-radius: var(--radius-md);
+  transition: background 0.2s var(--ease-out);
+}
+
+.wallet-tx-row:hover {
+  background: var(--color-surface-alt);
+}
+
+.wallet-tx-ref {
+  color: var(--color-text-muted);
+}
+
+/* ---------- 17. Modal ชำระเงิน / เติมเงิน / ถอนเงิน ---------- */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  padding: 20px;
+}
+
+.modal {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.modal-sub {
+  color: var(--color-text-muted);
+  letter-spacing: -0.005em;
+}
+
+.modal-close {
+  top: 16px;
+  right: 16px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s var(--ease-out);
+}
+
+.modal-close:hover {
+  background: var(--color-surface-alt);
+}
+
+.modal-amount,
+.amount-preview {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 18. ส่วนประกอบย่อย ---------- */
+.page-loading {
+  color: var(--color-text-muted);
+  letter-spacing: -0.005em;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.doc-dropzone {
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.doc-dropzone:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-alt);
+}
+
+.btn-sm {
+  border-radius: 980px;
+  font-size: 0.875rem;
+}
+
+.btn-block {
+  border-radius: 980px;
+}
+
+/* ---------- 19. ลดการเคลื่อนไหว (ต่อจากข้อ 11) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .booking-card,
+  .wallet-tx-row,
+  .doc-dropzone {
+    transition: none;
+  }
+
+  .booking-card:hover {
+    transform: none;
+  }
+}
