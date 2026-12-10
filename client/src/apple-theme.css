@@ -715,3 +715,213 @@ textarea::placeholder {
     transform: none;
   }
 }
+
+/* ============================================================
+   ส่วนขยายรอบที่ 3 — เก็บรายละเอียดความสวยงาม
+   ยังเป็น override layer ล้วน ไม่แตะ JSX / route / API / ฐานข้อมูล
+   ============================================================ */
+
+/* ---------- 20. Typography ภาษาไทย ----------
+   Noto Sans Thai มีวรรณยุกต์ด้านบนและสระด้านล่าง
+   line-height และ letter-spacing แบบ Apple (ที่ออกแบบมาเพื่อ SF/ละติน)
+   ทำให้ตัวอักษรไทยอัดกันจนวรรณยุกต์เกือบชนบรรทัดบน จึงคลายออก */
+body {
+  letter-spacing: 0;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.008em;
+  line-height: 1.28;
+}
+
+.hero h1 {
+  letter-spacing: -0.012em;
+  line-height: 1.24;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+
+.hero p {
+  text-wrap: pretty;
+}
+
+h2 {
+  line-height: 1.26;
+}
+
+/* ตัวเลขใช้ tracking แน่นได้เต็มที่ เพราะไม่มีวรรณยุกต์ */
+.stat-item strong,
+.caregiver-price,
+.booking-amount,
+.modal-amount,
+.amount-preview {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 21. Hero: เพิ่มมิติด้วยแสงนวลด้านหลัง ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -22%;
+  left: 50%;
+  width: min(1100px, 150%);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-accent) 16%, transparent) 0%,
+    transparent 62%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 980px;
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 22. แถบตัวเลข: มีเส้นคั่นบาง ๆ ---------- */
+.stats-strip {
+  gap: 0;
+}
+
+.stat-item {
+  padding: 4px 20px;
+}
+
+@media (min-width: 641px) {
+  .stat-item + .stat-item {
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+/* ---------- 23. การ์ด: ขอบเรืองแสงบาง ๆ ตอน hover ---------- */
+.caregiver-card,
+.how-card,
+.sdg-card,
+.demo-card {
+  position: relative;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.caregiver-card:hover,
+.how-card:hover,
+.sdg-card:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+}
+
+/* วงแหวนรอบรูปโปรไฟล์ ให้ดูมีมิติเหมือนหน้าสินค้า */
+.caregiver-avatar,
+.caregiver-avatar-lg {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
+    0 6px 18px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* ราคาเด่นขึ้นอีกนิด เพราะเป็นข้อมูลตัดสินใจหลัก */
+.caregiver-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.caregiver-card-footer {
+  padding-top: 16px;
+}
+
+/* ---------- 24. แถบค้นหา: รวมเป็นแผงเดียวแบบแคปซูล ---------- */
+.search-filters {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+}
+
+.search-filters input,
+.search-filters select {
+  border-radius: 980px;
+  padding: 12px 18px;
+}
+
+.search-filters .checkbox-field {
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* ---------- 25. หัวข้อแต่ละ section ให้หายใจมากขึ้น ---------- */
+.how-it-works > h2,
+.sdg-section > h2,
+.demo-accounts > h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  margin-bottom: 14px;
+}
+
+.how-card h3,
+.sdg-card h3 {
+  margin-bottom: 10px;
+}
+
+.how-num {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+/* ---------- 26. ค่อย ๆ ปรากฏตอนเลื่อนหน้าจอ ----------
+   ใช้ scroll-driven animation ของ CSS ล้วน ไม่มี JavaScript
+   เบราว์เซอร์ที่ไม่รองรับจะแสดงผลตามปกติทันที ไม่มีอะไรหาย
+   ไม่ใส่กับการ์ดที่มี hover ยกตัว เพื่อไม่ให้ transform ทับกัน */
+@keyframes cl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stats-strip,
+    .how-grid,
+    .sdg-grid,
+    .demo-grid {
+      animation: cl-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* ---------- 27. มือถือ: ปรับให้อ่านง่ายบนจอแคบ ---------- */
+@media (max-width: 640px) {
+  .hero h1 {
+    line-height: 1.3;
+  }
+
+  .search-filters {
+    padding: 14px;
+  }
+
+  .stat-item {
+    padding: 0;
+  }
+}
