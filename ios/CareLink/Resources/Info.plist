@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>th</string>
+	<key>CFBundleDisplayName</key>
+	<string>CareLink</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- อนุญาต http://localhost เพื่อต่อกับเซิร์ฟเวอร์บนเครื่องระหว่างพัฒนา
+		     ใช้งานจริงต้องเปลี่ยนเป็น https แล้วลบส่วนนี้ออก -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>CareLink ใช้ตำแหน่งของคุณเพื่อค้นหาผู้ดูแลที่อยู่ใกล้บ้านที่สุด</string>
+	<!-- รับผลตอบกลับจากหน้าเข้าสู่ระบบ Google (ASWebAuthenticationSession)
+	     scheme นี้ต้องตรงกับ GoogleAuthConfig.redirectScheme ทุกตัวอักษร -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.820534271522-kgrg88pnth8fb1oeghq66gntkh0mla2k</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

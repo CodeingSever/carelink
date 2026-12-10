@@ -1,0 +1,37 @@
+node_modules/
+client/node_modules/
+client/dist/
+admin/dist/
+admin/node_modules/
+server/data/*.sqlite
+server/data/*.sqlite-shm
+server/data/*.sqlite-wal
+server/data/backups/
+server/data/db.json
+.DS_Store
+*.log
+server/data/uploads/
+
+# iOS
+ios/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+ios/**/*.xcuserstate
+ios/Pods/
+
+# Android
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+android/*.iml
+
+.env
+
+# Secrets (SSH key, VM admin password, cloud-init password)
+deploy/utm/carelink_key
+deploy/utm/carelink_key.pub
+deploy/utm/ADMIN-PASSWORD.txt
+deploy/utm/user-data
+deploy/utm/ubuntu2604-autoinstall.yaml

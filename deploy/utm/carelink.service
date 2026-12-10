@@ -1,0 +1,29 @@
+[Unit]
+Description=CareLink API Server (Node.js)
+Documentation=https://github.com/carelink
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=carelink
+Group=carelink
+WorkingDirectory=/opt/carelink
+Environment=NODE_ENV=production
+Environment=PORT=4000
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=carelink
+
+# ความปลอดภัยระดับ service (แนวทางมาตรฐานของ systemd)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+ReadWritePaths=/opt/carelink
+
+[Install]
+WantedBy=multi-user.target

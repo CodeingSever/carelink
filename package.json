@@ -1,0 +1,33 @@
+{
+  "name": "carelink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareLink - แพลตฟอร์มจับคู่ผู้ดูแลผู้สูงอายุแบบไมโครชิฟต์รายชั่วโมง",
+  "author": "Dev Nine",
+  "license": "UNLICENSED",
+  "copyright": "Copyright (c) 2026 Dev Nine. All rights reserved.",
+  "scripts": {
+    "postinstall": "npm install --prefix client && npm install --prefix admin && npm run build",
+    "build": "npm run build --prefix client && npm run build --prefix admin",
+    "build:client": "npm run build --prefix client",
+    "build:admin": "npm run build --prefix admin",
+    "start": "node server/index.js",
+    "dev:server": "node server/index.js",
+    "dev:client": "npm run dev --prefix client",
+    "dev:admin": "npm run dev --prefix admin",
+    "seed:reset": "node server/seed.js --reset",
+    "db": "node server/tools/db-view.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "express": "^4.22.2",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.6",
+    "pg": "^8.23.0",
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

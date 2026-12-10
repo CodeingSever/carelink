@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: carelink
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_DRIVER
+        value: postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: carelink-db
+          property: connectionString
+      - key: APP_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_IOS_CLIENT_ID
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AI_AUTO_APPROVE
+        value: "true"
+      - key: AI_APPROVE_THRESHOLD
+        value: "0.70"
+      - key: AI_APPROVE_ALLOW_UNREADABLE
+        value: "true"
+      - key: PDPA_ENCRYPTION_KEY
+        sync: false
+      - key: PAYMENT_PROVIDER
+        sync: false
+      - key: OMISE_SECRET_KEY
+        sync: false
+      - key: OMISE_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      - key: COMMISSION_RATE
+        value: "0.12"
+
+databases:
+  - name: carelink-db
+    plan: free
+    databaseName: carelink
+    user: carelink
