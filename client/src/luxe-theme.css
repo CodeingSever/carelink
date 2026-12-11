@@ -661,3 +661,115 @@ textarea:focus {
     transition: none;
   }
 }
+
+/* ============================================================
+   16. อนิเมชันแบบเลื่อนเข้า (slide-in)
+   ------------------------------------------------------------
+   แก้บั๊กสำคัญไปพร้อมกัน:
+   ข้อ 15.7 เดิมใช้ transform ใน keyframe และตั้ง fill mode เป็น both
+   ค่าสุดท้ายของ animation จึงค้างทับ transform ของ :hover ตลอด
+   ทำให้การ์ด "ยกขึ้นตอนชี้" ไม่ทำงานบนเบราว์เซอร์ที่รองรับ scroll animation
+
+   วิธีแก้: ให้ animation ใช้ property `translate` ส่วน :hover ใช้ `transform`
+   สอง property นี้คนละตัวกันและถูกนำมาประกอบกัน (compose) ไม่ทับกัน
+   การ์ดจึงเลื่อนเข้าตอนเลื่อนถึง และยังยกขึ้นตอนชี้ได้ด้วย
+   ============================================================ */
+
+@keyframes luxe-in-up {
+  from { opacity: 0; translate: 0 28px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes luxe-in-left {
+  from { opacity: 0; translate: -56px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes luxe-in-right {
+  from { opacity: 0; translate: 56px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* ปิด animation ระดับ "กล่องรวม" จากธีม Apple (ข้อ 26)
+       ไม่งั้นทั้งแถวจะจางเข้ามาพร้อมกันจนไม่เห็นการเลื่อนทีละใบ */
+    .stats-strip,
+    .how-grid,
+    .sdg-grid,
+    .demo-grid {
+      animation: none;
+    }
+
+    /* เขียนทับข้อ 15.7 ให้ใช้ translate แทน transform */
+    .how-card,
+    .sdg-card,
+    .demo-card,
+    .caregiver-card,
+    .stat-item,
+    .booking-card {
+      animation: luxe-in-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+
+    /* การ์ด 3 ใบ: ใบซ้ายเลื่อนมาจากซ้าย ใบกลางขึ้นจากล่าง ใบขวามาจากขวา */
+    .how-grid > :nth-child(3n + 1),
+    .sdg-grid > :nth-child(3n + 1),
+    .demo-grid > :nth-child(3n + 1) {
+      animation-name: luxe-in-left;
+    }
+
+    .how-grid > :nth-child(3n),
+    .sdg-grid > :nth-child(3n),
+    .demo-grid > :nth-child(3n) {
+      animation-name: luxe-in-right;
+    }
+
+    /* รายการผู้ดูแล: สลับซ้าย-ขวาไปเรื่อย ๆ */
+    .caregiver-grid > :nth-child(odd) {
+      animation-name: luxe-in-left;
+    }
+
+    .caregiver-grid > :nth-child(even) {
+      animation-name: luxe-in-right;
+    }
+
+    /* รายการจอง: เลื่อนมาจากซ้ายทั้งหมด เหมือนไทม์ไลน์ */
+    .booking-list > .booking-card {
+      animation-name: luxe-in-left;
+    }
+
+    /* แถบตัวเลข: ไล่จากซ้ายไปขวาทีละตัว */
+    .stat-item:nth-child(1) { animation-name: luxe-in-left; animation-range: entry 0% entry 46%; }
+    .stat-item:nth-child(2) { animation-name: luxe-in-up;   animation-range: entry 4% entry 50%; }
+    .stat-item:nth-child(3) { animation-name: luxe-in-right; animation-range: entry 8% entry 54%; }
+
+    /* หัวข้อ section เลื่อนขึ้นด้วย translate เช่นกัน */
+    .how-it-works > h2,
+    .sdg-section > h2,
+    .demo-accounts > h2 {
+      animation-name: luxe-in-up;
+    }
+  }
+
+  /* hover ใช้ transform ล้วน จึงไม่ชนกับ translate ของ animation ด้านบน */
+  .caregiver-card:hover,
+  .how-card:hover,
+  .sdg-card:hover,
+  .booking-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-card,
+  .sdg-card,
+  .demo-card,
+  .caregiver-card,
+  .stat-item,
+  .booking-card {
+    animation: none;
+    translate: none;
+  }
+}
