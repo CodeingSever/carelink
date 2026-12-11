@@ -424,3 +424,27 @@ textarea:focus {
     padding: 14px 28px;
   }
 }
+
+/* ---------- 14. ปุ่มใน navbar ----------
+   ปุ่มสมัครสมาชิกเป็น <a> ที่อยู่ใน .navbar-links ทำให้โดน rule
+   ".navbar-links a" (specificity สูงกว่า .btn-primary) ทับสีตัวอักษรจนอ่านไม่ออก
+   จึงต้องระบุให้ชัดด้วย specificity ที่เท่ากันขึ้นไป */
+.navbar-links a.btn-primary {
+  color: #ffffff;
+}
+
+.navbar-links a.btn-outline {
+  color: var(--color-accent);
+}
+
+.navbar-links a.btn-outline:hover {
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .navbar-links a.btn-primary {
+  color: #1a130a;
+}
+
+:root[data-theme='dark'] .navbar-links a.btn-outline:hover {
+  color: #1a130a;
+}
