@@ -878,3 +878,16 @@ textarea:focus {
     );
   }
 }
+
+/* ปุ่มโปร่งบน hero: เดิมเป็นตัวอักษรสีทองบนภาพถ่าย อ่านยาก
+   เปลี่ยนเป็นสีครีมให้ตัดกับฝ้าสีเข้มด้านหลังเสมอ */
+.hero .btn-outline {
+  color: #fdfbf7;
+  border-color: rgba(253, 251, 247, 0.6);
+}
+
+.hero .btn-outline:hover:not(:disabled) {
+  background: #fdfbf7;
+  border-color: #fdfbf7;
+  color: #3a2a14;
+}
