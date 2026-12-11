@@ -7,6 +7,12 @@ export default function Landing() {
   return (
     <div className="landing">
       <section className="hero">
+        {/* สไลด์ภาพพื้นหลัง — ตกแต่งล้วน ไม่มีข้อมูลหรือฟังก์ชัน จึงซ่อนจาก screen reader */}
+        <div className="hero-slideshow" aria-hidden="true">
+          <span className="hero-slide hero-slide-1" />
+          <span className="hero-slide hero-slide-2" />
+          <span className="hero-slide hero-slide-3" />
+        </div>
         <div className="hero-content">
           <span className="hero-eyebrow">ดูแลผู้สูงอายุแบบไมโครชิฟต์ รายชั่วโมง</span>
           <h1>ผู้ดูแลที่ไว้ใจได้ ใกล้บ้านคุณ จองได้แม้แค่ 2 ชั่วโมง</h1>

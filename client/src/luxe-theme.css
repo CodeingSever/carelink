@@ -773,3 +773,108 @@ textarea:focus {
     translate: none;
   }
 }
+
+/* ============================================================
+   17. สไลด์ภาพพื้นหลัง hero
+   ------------------------------------------------------------
+   ภาพสร้างด้วย Gemini ตามโจทย์ของลูกค้า เก็บไว้ใน client/public/slides/
+   สามภาพสลับกันแบบค่อย ๆ จางพร้อมซูมช้า (Ken Burns) ไม่มี JavaScript
+   เปลี่ยนภาพเองได้โดยทับไฟล์ care-1.jpg / care-2.jpg / care-3.jpg
+   ============================================================ */
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+}
+
+/* ภาพแรกแสดงค้างไว้เสมอ เผื่อเบราว์เซอร์ปิด animation
+   จะได้ไม่เหลือ hero เปล่า ๆ */
+.hero-slide-1 {
+  background-image: url('/slides/care-1.jpg');
+  opacity: 1;
+}
+
+.hero-slide-2 { background-image: url('/slides/care-2.jpg'); }
+.hero-slide-3 { background-image: url('/slides/care-3.jpg'); }
+
+/* ฝ้าทับภาพ ให้ตัวหนังสืออ่านออกเสมอไม่ว่าภาพจะสว่างแค่ไหน */
+.hero-slideshow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 20, 12, 0.62) 0%,
+    rgba(28, 20, 12, 0.52) 45%,
+    rgba(28, 20, 12, 0.72) 100%
+  );
+}
+
+/* ตัวหนังสือบนภาพเป็นสีอ่อนทั้งสองโหมด */
+.hero,
+:root[data-theme='dark'] .hero {
+  background: #1c140c;
+}
+
+.hero h1,
+:root[data-theme='dark'] .hero h1 {
+  color: #fdfbf7;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero p,
+:root[data-theme='dark'] .hero p {
+  color: #ebe3d7;
+}
+
+.hero-eyebrow,
+:root[data-theme='dark'] .hero-eyebrow {
+  color: #e8c98f;
+  border-color: rgba(232, 201, 143, 0.55);
+}
+
+.hero::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    animation: hero-cycle 24s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-slide-1 { animation-delay: 0s; }
+  .hero-slide-2 { animation-delay: 8s; }
+  .hero-slide-3 { animation-delay: 16s; }
+
+  /* แต่ละภาพโชว์ 8 วินาทีจาก 24 วินาที คาบเกี่ยวกันช่วงจางเข้า-ออก
+     พร้อมซูมเข้าเล็กน้อยตลอดช่วงที่แสดง */
+  @keyframes hero-cycle {
+    0%   { opacity: 0; scale: 1.0; }
+    4%   { opacity: 1; }
+    29%  { opacity: 1; }
+    37%  { opacity: 0; scale: 1.08; }
+    100% { opacity: 0; scale: 1.0; }
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-slideshow::after {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 20, 12, 0.68) 0%,
+      rgba(28, 20, 12, 0.6) 45%,
+      rgba(28, 20, 12, 0.78) 100%
+    );
+  }
+}
