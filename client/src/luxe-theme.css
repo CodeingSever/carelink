@@ -448,3 +448,216 @@ textarea:focus {
 :root[data-theme='dark'] .navbar-links a.btn-outline:hover {
   color: #1a130a;
 }
+
+/* ============================================================
+   15. อนิเมชัน — CSS ล้วน ไม่มี JavaScript สักบรรทัด
+   ------------------------------------------------------------
+   หลักการ:
+   - ใช้เฉพาะ transform กับ opacity เท่านั้น เบราว์เซอร์จึงเร่งด้วย GPU
+     ไม่ทำให้หน้าเว็บกระตุกและไม่กระทบ layout
+   - ส่วนที่ปรากฏตอนเลื่อนใช้ scroll-driven animation ครอบด้วย @supports
+     เบราว์เซอร์ที่ไม่รองรับจะเห็นเนื้อหาตามปกติทันที ไม่มีอะไรหาย
+   - ทุกอย่างปิดเองเมื่อผู้ใช้ตั้งค่า "ลดการเคลื่อนไหว" ในระบบปฏิบัติการ
+   ============================================================ */
+
+@keyframes luxe-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes luxe-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes luxe-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes luxe-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(0, -14px, 0) scale(1.04); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- 15.1 Hero: ไล่กันขึ้นมาทีละชิ้นตอนเปิดหน้า ---- */
+  .hero-eyebrow,
+  .hero h1,
+  .hero p,
+  .hero-actions {
+    animation: luxe-rise 0.9s var(--ease-out) both;
+  }
+
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1      { animation-delay: 0.18s; }
+  .hero p       { animation-delay: 0.34s; }
+  .hero-actions { animation-delay: 0.48s; }
+
+  /* แสงนวลหลัง hero ขยับช้า ๆ ให้หน้าไม่นิ่งสนิท */
+  .hero::before {
+    animation: luxe-drift 14s ease-in-out infinite;
+  }
+
+  /* ---- 15.2 เส้นใต้หัวข้อ section: ลากออกจากกึ่งกลาง ---- */
+  .how-it-works > h2::after,
+  .sdg-section > h2::after,
+  .demo-accounts > h2::after {
+    transform-origin: center;
+  }
+
+  /* ---- 15.3 ปุ่ม: ยกเล็กน้อยและเงาลึกขึ้นตอนชี้ ---- */
+  .btn-primary,
+  .btn-outline {
+    will-change: transform;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-outline:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-outline:active:not(:disabled) {
+    transform: translateY(0);
+    transition-duration: 0.08s;
+  }
+
+  /* ---- 15.4 การ์ด: ยกขึ้นนุ่ม ๆ ตอนชี้ ---- */
+  .caregiver-card,
+  .how-card,
+  .sdg-card,
+  .demo-card,
+  .booking-card {
+    transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out),
+      border-color 0.45s var(--ease-out);
+  }
+
+  .caregiver-card:hover,
+  .how-card:hover,
+  .sdg-card:hover,
+  .booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* รูปโปรไฟล์ขยายนิดเดียวตามการ์ด */
+  .caregiver-avatar {
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .caregiver-card:hover .caregiver-avatar {
+    transform: scale(1.06);
+  }
+
+  /* ---- 15.5 ลิงก์บน navbar: ขีดเส้นวิ่งจากซ้าย ---- */
+  .navbar-links a:not(.btn) {
+    position: relative;
+  }
+
+  .navbar-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .navbar-links a:not(.btn):hover::after,
+  .navbar-links a:not(.btn).active::after {
+    transform: scaleX(1);
+  }
+
+  /* ---- 15.6 ชิปทักษะ: ขยับขึ้นตอนชี้การ์ด ---- */
+  .skill-chip {
+    transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
+  }
+
+  .caregiver-card:hover .skill-chip {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    color: var(--color-accent);
+  }
+
+  /* ---- 15.7 ปรากฏตอนเลื่อนหน้าจอ ----
+     ต้องอยู่ใน @supports เพราะ Safari และ Firefox ยังไม่รองรับ
+     ถ้าไม่รองรับ เนื้อหาจะแสดงตามปกติตั้งแต่แรก */
+  @supports (animation-timeline: view()) {
+    .how-card,
+    .sdg-card,
+    .demo-card,
+    .caregiver-card,
+    .stat-item,
+    .booking-card {
+      animation: luxe-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+
+    /* การ์ดในแถวเดียวกันไล่กันทีละใบ */
+    .how-grid > :nth-child(2),
+    .sdg-grid > :nth-child(2),
+    .demo-grid > :nth-child(2) {
+      animation-range: entry 4% entry 54%;
+    }
+
+    .how-grid > :nth-child(3),
+    .sdg-grid > :nth-child(3),
+    .demo-grid > :nth-child(3) {
+      animation-range: entry 8% entry 58%;
+    }
+
+    .how-it-works > h2,
+    .sdg-section > h2,
+    .demo-accounts > h2 {
+      animation: luxe-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .how-it-works > h2::after,
+    .sdg-section > h2::after,
+    .demo-accounts > h2::after {
+      animation: luxe-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+    }
+
+    /* ภาพรวมหน้าค้นหา: หัวข้อและแถบฟิลเตอร์ค่อย ๆ ชัด */
+    .search-filters {
+      animation: luxe-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* ---- 15.8 ผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว: ปิดทุกอย่าง ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-eyebrow,
+  .hero h1,
+  .hero p,
+  .hero-actions,
+  .caregiver-card,
+  .how-card,
+  .sdg-card,
+  .demo-card,
+  .booking-card,
+  .navbar-links a::after {
+    animation: none;
+    transition: none;
+  }
+}
