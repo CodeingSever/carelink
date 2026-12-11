@@ -167,6 +167,18 @@ h2 {
   border-radius: var(--radius-sm);
 }
 
+:root[data-theme='dark'] .btn-primary,
+:root[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #1a130a;
+}
+
+:root[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+
 /* ---------- 5. Hero: ไล่เฉดอุ่นเต็มพื้นที่แทนภาพถ่าย ----------
    ไม่ได้ใช้ภาพจากเว็บตัวอย่าง (เป็นลิขสิทธิ์ของเขา)
    ถ้ามีภาพของตัวเอง ใส่ใน .hero { background-image } ได้เลย */
